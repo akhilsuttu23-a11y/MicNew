@@ -15,7 +15,7 @@ class AudioProvider extends ChangeNotifier {
   bool _isRecording = false;
   bool _isPlaying = false;
   bool _isProcessing = false;
-  String _statusMessage = 'Ready to start';
+  String _statusMessage = 'Initializing...';
   
   // Audio processing parameters
   double _noiseThreshold = 0.02;
@@ -42,11 +42,9 @@ class AudioProvider extends ChangeNotifier {
   bool get enableReverb => _enableReverb;
   bool get enableHighPass => _enableHighPass;
 
-  AudioProvider() {
-    _initAudio();
-  }
+  AudioProvider();
 
-  Future<void> _initAudio() async {
+  Future<void> initAudio() async {
     try {
       await _requestPermissions();
       

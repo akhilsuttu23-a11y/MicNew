@@ -4,8 +4,21 @@ import '../providers/audio_provider.dart';
 import '../widgets/control_button.dart';
 import '../widgets/status_display.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<AudioProvider>().initAudio();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,9 +46,9 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 30),
                 const _ControlSection(),
                 const SizedBox(height: 20),
-                Expanded(
+                const Expanded(
                   child: SingleChildScrollView(
-                    child: const _SettingsSection(),
+                    child: _SettingsSection(),
                   ),
                 ),
               ],
@@ -129,7 +142,6 @@ class _SettingsSection extends StatelessWidget {
           ),
           child: Column(
             children: [
-              // Noise Gate
               _buildSlider(
                 icon: Icons.noise_control_off,
                 label: 'Noise Gate',
@@ -140,8 +152,6 @@ class _SettingsSection extends StatelessWidget {
                 displayValue: provider.noiseThreshold.toStringAsFixed(3),
               ),
               const SizedBox(height: 15),
-              
-              // Smoothing
               _buildSlider(
                 icon: Icons.slow_motion_video,
                 label: 'Smoothing',
@@ -153,8 +163,6 @@ class _SettingsSection extends StatelessWidget {
                 displayValue: provider.smoothFactor.toString(),
               ),
               const SizedBox(height: 15),
-              
-              // Toggle switches
               _buildToggle(
                 icon: Icons.filter_alt,
                 label: 'High-Pass Filter',
